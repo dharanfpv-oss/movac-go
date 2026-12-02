@@ -6,9 +6,9 @@ a{display:inline-block;background:#7c5cff;color:#fff;padding:18px 30px;border-ra
 p{color:#a59cd6;margin-top:18px}</style></head>
 <body><div><a id="go" href="#">Open in Claude app</a><p id="s">Opening the Claude app...</p></div>
 <script>
-var h=location.hash.slice(1),m='cowork/new';
-if(h.indexOf('chat:')===0){m='claude.ai/new';h=h.slice(5);}
-var u='claude://'+m+(h?'?q='+h:'');
+var h=location.hash.slice(1),u;
+if(h.indexOf('code:')===0){var r=h.slice(5),k=r.indexOf('|');var f=k>-1?r.slice(0,k):'',q=k>-1?r.slice(k+1):r;u='claude://code/new?q='+q+(f?'&folder='+f:'');document.getElementById('go').textContent='Open in Claude Code';}
+else{var m='cowork/new';if(h.indexOf('chat:')===0){m='claude.ai/new';h=h.slice(5);}u='claude://'+m+(h?'?q='+h:'');}
 document.getElementById('go').href=u;
 if(h){location.href=u;setTimeout(function(){document.getElementById('s').textContent='If nothing opened, click the button (and tick Always allow).';},1500);}
 else{document.getElementById('s').textContent='Open this from the MOVAC board.';}
