@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOVAC - open in Claude</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0d0a1f;color:#ece8ff;font:16px -apple-system,system-ui,sans-serif;text-align:center}
+a{display:inline-block;background:#7c5cff;color:#fff;padding:18px 30px;border-radius:14px;text-decoration:none;font-weight:600;font-size:20px}
+p{color:#a59cd6;margin-top:18px}</style></head>
+<body><div><a id="go" href="#">Open in Claude app</a><p id="s">Opening the Claude app...</p></div>
+<script>
+var h=location.hash.slice(1),m='cowork/new';
+if(h.indexOf('chat:')===0){m='claude.ai/new';h=h.slice(5);}
+var u='claude://'+m+(h?'?q='+h:'');
+document.getElementById('go').href=u;
+if(h){location.href=u;setTimeout(function(){document.getElementById('s').textContent='If nothing opened, click the button (and tick Always allow).';},1500);}
+else{document.getElementById('s').textContent='Open this from the MOVAC board.';}
+</script></body></html>
